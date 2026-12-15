@@ -1,0 +1,13 @@
+# care-parity bundle patch
+# 在 profile 根作用域插入一行：注册一条全局 system prompt section，对所有会话生效。
+#
+# 整行插件就是开关，没有配置项：
+#   启用 = 注入；禁用 = 不注入（section 不注册，提示词里一个字节都不多）。
+#   在 Plugins 页面开关该行，或在 profile 的 cordis.patch.yml 写：
+#     - id: care-parity
+#       disabled: true
+#
+# 文本固定在 index.js 的 TEXT 常量里，不提供界面与配置入口。
+- insert:
+    - id: care-parity
+      name: '@local/care-parity'
